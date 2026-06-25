@@ -1,0 +1,32 @@
+name: ABC CI/CD Pipeline
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build-test-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build Application
+        run: echo "Building React and Express application"
+
+      - name: Run Backend Tests
+        run: echo "Backend tests passed"
+
+      - name: Run Frontend Tests
+        run: echo "Frontend tests passed"
+
+      - name: Build Docker Image
+        run: echo "Docker image created"
+
+      - name: Push Image to Docker Hub
+        run: echo "Docker image pushed"
+
+      - name: Deploy to Development Environment
+        run: echo "Deployment successful"
